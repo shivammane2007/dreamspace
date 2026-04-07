@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – DreamSpace ✨</title>
+    <meta name="description"
+        content="Reach out through the DreamSpace contact portal — a fun, animated way to get in touch!">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .contact-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--grad-hero);
+            position: relative;
+            overflow: hidden;
+            padding: calc(var(--space-2xl) + 60px) var(--space-lg) var(--space-xl);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: start;
+        }
+
+        .contact-info {
+            padding: var(--space-lg);
+        }
+
+        .contact-info h2 {
+            margin-bottom: var(--space-md);
+        }
+
+        .contact-info p {
+            opacity: 0.8;
+            margin-bottom: var(--space-lg);
+            line-height: 1.8;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            background: var(--white);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
+        }
+
+        .contact-method:hover {
+            transform: translateX(8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-method .method-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .contact-method:nth-child(1) .method-icon {
+            background: var(--soft-pink);
+        }
+
+        .contact-method:nth-child(2) .method-icon {
+            background: var(--mint);
+        }
+
+        .contact-method:nth-child(3) .method-icon {
+            background: var(--peach);
+        }
+
+        .contact-method h4 {
+            margin-bottom: 0.2rem;
+        }
+
+        .contact-method p {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 0;
+        }
+
+        .contact-form-wrapper {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-form-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--grad-coral-orange);
+        }
+
+        .contact-form-wrapper h3 {
+            text-align: center;
+            margin-bottom: var(--space-lg);
+            font-size: 1.5rem;
+        }
+
+        /* Floating envelope decorations */
+        .floating-mail {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.2;
+            animation: float 6s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .floating-mail:nth-child(1) {
+            top: 10%;
+            right: 15%;
+            animation-delay: 0s;
+        }
+
+        .floating-mail:nth-child(2) {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 2s;
+        }
+
+        .floating-mail:nth-child(3) {
+            top: 40%;
+            right: 5%;
+            animation-delay: 4s;
+            font-size: 1.5rem;
+        }
+
+        /* Fun submission styles */
+        .submit-wrapper {
+            text-align: center;
+            position: relative;
+        }
+
+        .form-success .confetti-emoji {
+            font-size: 3rem;
+            display: inline-block;
+            animation: bounceIn 0.5s var(--ease-out-back);
+        }
+
+        .form-success .confetti-emoji:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .form-success .confetti-emoji:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .form-success .confetti-emoji:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .map-section {
+            background: var(--cream);
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, var(--mint) 0%, var(--peach) 50%, var(--soft-pink) 100%);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: var(--shadow-md);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-placeholder .map-text {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: var(--space-sm);
+            color: var(--darker-text);
+        }
+
+        .map-placeholder .map-deco {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: floatDiagonal 8s ease-in-out infinite;
+        }
+
+        .map-placeholder .map-deco:nth-child(1) {
+            top: 10%;
+            left: 10%;
+        }
+
+        .map-placeholder .map-deco:nth-child(2) {
+            bottom: 15%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .map-placeholder .map-deco:nth-child(3) {
+            top: 50%;
+            left: 80%;
+            animation-delay: 4s;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-icon">💌</div>
+        <div class="preloader-text">Opening Portal...</div>
+        <div class="preloader-dots">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="page-transition"></div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🌸</span> DreamSpace</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">✨ About</a>
+        <a href="projects.html">🎨 Projects</a>
+        <a href="skills.html">⚡ Skills</a>
+        <a href="gallery.html">📸 Gallery</a>
+        <a href="contact.html">💌 Contact</a>
+    </div>
+
+    <!-- Contact Hero -->
+    <section class="contact-hero">
+        <div class="floating-elements"></div>
+
+        <span class="floating-mail">💌</span>
+        <span class="floating-mail">✉️</span>
+        <span class="floating-mail">📨</span>
+
+        <div class="hero-content">
+            <div class="hero-badge">💌 Let's Connect!</div>
+            <h1>Contact <span class="highlight">Portal</span></h1>
+            <p class="hero-subtitle">Send a message through the magical portal and let's create something amazing
+                together! ✨</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+
+                <!-- Contact Info -->
+                <div class="contact-info reveal-left">
+                    <h2>Let's Talk! 💬</h2>
+                    <p>
+                        Whether you have a project idea, want to collaborate, or just want to say hi — I'd love to hear
+                        from you! Fill out the form and I'll get back to you faster than a shooting star ⭐
+                    </p>
+
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <div class="method-icon">📧</div>
+                            <div>
+                                <h4>Email</h4>
+                                <p>hello@dreamspace.dev</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">📍</div>
+                            <div>
+                                <h4>Location</h4>
+                                <p>Somewhere in the DreamCloud ☁️</p>
+                            </div>
+                        </div>
+                        <div class="contact-method">
+                            <div class="method-icon">⏰</div>
+                            <div>
+                                <h4>Response Time</h4>
+                                <p>Within 24 hours ⚡</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="contact-socials">
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="GitHub">🐙</a>
+                        <a href="#" aria-label="LinkedIn">💼</a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-wrapper reveal-right">
+                    <h3>Send a Message 🚀</h3>
+
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <input type="text" id="name" placeholder=" " required>
+                            <span class="form-icon">👤</span>
+                            <label for="name">Your Name</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="email" id="email" placeholder=" " required>
+                            <span class="form-icon">📧</span>
+                            <label for="email">Your Email</label>
+                        </div>
+
+                        <div class="form-group">
+                            <input type="text" id="subject" placeholder=" " required>
+                            <span class="form-icon">💭</span>
+                            <label for="subject">Subject</label>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="message" rows="5" placeholder=" " required></textarea>
+                            <span class="form-icon">✍️</span>
+                            <label for="message">Your Message</label>
+                        </div>
+
+                        <div class="submit-wrapper">
+                            <button type="submit" class="submit-btn">
+                                <span>Launch Message</span>
+                                <span class="btn-rocket">🚀</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div class="form-success">
+                        <div>
+                            <span class="confetti-emoji">🎉</span>
+                            <span class="confetti-emoji">✨</span>
+                            <span class="confetti-emoji">🎊</span>
+                        </div>
+                        <div class="success-icon">💌</div>
+                        <h3>Message Sent!</h3>
+                        <p>Your message has been launched into the cosmos! I'll get back to you super soon ⭐</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="section map-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-emoji">🗺️</span>
+                <h2>Find Me in the DreamCloud</h2>
+            </div>
+
+            <div class="map-placeholder reveal">
+                <span class="map-deco">☁️</span>
+                <span class="map-deco">⭐</span>
+                <span class="map-deco">🌙</span>
+                <span>🌍</span>
+                <span class="map-text">Somewhere Beautiful on Planet Earth ✨</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">🌸 DreamSpace</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="GitHub">🐙</a>
+                <a href="#" aria-label="Dribbble">🏀</a>
+            </div>
+            <p class="footer-copy">© 2026 DreamSpace. Crafted with 💖 and ✨</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

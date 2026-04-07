@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery – DreamSpace ✨</title>
+    <meta name="description" content="A dreamy gallery of beautiful moments and creative snapshots from DreamSpace.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .gallery-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--grad-hero);
+            position: relative;
+            overflow: hidden;
+            padding: calc(var(--space-2xl) + 60px) var(--space-lg) var(--space-xl);
+        }
+
+        /* CSS Art Gallery Items */
+        .gallery-art {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:nth-child(1) .gallery-art {
+            background: linear-gradient(135deg, #FFD1DC 0%, #FFCFB5 50%, #B5EAD7 100%);
+        }
+
+        .gallery-item:nth-child(2) .gallery-art {
+            background: linear-gradient(135deg, #B5EAD7 0%, #A8E6A3 50%, #FFF8E7 100%);
+        }
+
+        .gallery-item:nth-child(3) .gallery-art {
+            background: linear-gradient(135deg, #FF8A80 0%, #FFB347 50%, #FFD1DC 100%);
+        }
+
+        .gallery-item:nth-child(4) .gallery-art {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFCFB5 50%, #FFD1DC 100%);
+        }
+
+        .gallery-item:nth-child(5) .gallery-art {
+            background: linear-gradient(135deg, #A8E6A3 0%, #5CBFB3 50%, #B5EAD7 100%);
+        }
+
+        .gallery-item:nth-child(6) .gallery-art {
+            background: linear-gradient(135deg, #FFB347 0%, #FF8A80 50%, #FFCFB5 100%);
+        }
+
+        .gallery-item:nth-child(7) .gallery-art {
+            background: linear-gradient(135deg, #FFD1DC 0%, #FF8A80 50%, #FFB347 100%);
+        }
+
+        .gallery-item:nth-child(8) .gallery-art {
+            background: linear-gradient(135deg, #B5EAD7 0%, #FFF8E7 50%, #FFCFB5 100%);
+        }
+
+        .gallery-item:nth-child(9) .gallery-art {
+            background: linear-gradient(135deg, #FFCFB5 0%, #FFD1DC 50%, #A8E6A3 100%);
+        }
+
+        .gallery-art .art-emoji {
+            font-size: 4.5rem;
+            animation: float 5s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        .gallery-art .art-deco {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.4;
+            animation: floatDiagonal 7s ease-in-out infinite;
+        }
+
+        .gallery-art .art-deco:nth-child(2) {
+            top: 15%;
+            left: 15%;
+            animation-delay: 0.5s;
+        }
+
+        .gallery-art .art-deco:nth-child(3) {
+            bottom: 20%;
+            right: 20%;
+            animation-delay: 1s;
+        }
+
+        .gallery-art .art-deco:nth-child(4) {
+            top: 50%;
+            left: 10%;
+            animation-delay: 1.5s;
+            font-size: 1.5rem;
+        }
+
+        .gallery-art::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        /* Masonry-like Grid */
+        .gallery-grid {
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: 280px;
+        }
+
+        .gallery-item:nth-child(1) {
+            grid-row: span 2;
+        }
+
+        .gallery-item:nth-child(4) {
+            grid-column: span 2;
+        }
+
+        .gallery-item:nth-child(7) {
+            grid-row: span 2;
+        }
+
+        .gallery-cta {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-lg);
+            background: var(--cream);
+        }
+
+        .gallery-cta h2 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .gallery-cta p {
+            margin: 0 auto var(--space-lg);
+            max-width: 45ch;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-auto-rows: 220px;
+            }
+
+            .gallery-item:nth-child(1) {
+                grid-row: span 1;
+            }
+
+            .gallery-item:nth-child(4) {
+                grid-column: span 1;
+            }
+
+            .gallery-item:nth-child(7) {
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                grid-auto-rows: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-icon">📸</div>
+        <div class="preloader-text">Developing Photos...</div>
+        <div class="preloader-dots">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="page-transition"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🌸</span> DreamSpace</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html">Skills</a>
+            <a href="gallery.html" class="active">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">✨ About</a>
+        <a href="projects.html">🎨 Projects</a>
+        <a href="skills.html">⚡ Skills</a>
+        <a href="gallery.html">📸 Gallery</a>
+        <a href="contact.html">💌 Contact</a>
+    </div>
+
+    <!-- Gallery Hero -->
+    <section class="gallery-hero">
+        <div class="floating-elements"></div>
+        <div class="hero-content">
+            <div class="hero-badge">📸 Memories</div>
+            <h1>Gallery & <span class="highlight">Moments</span></h1>
+            <p class="hero-subtitle">A collection of dreamy, creative moments captured along the journey ✨</p>
+        </div>
+    </section>
+
+    <!-- Filter -->
+    <section class="section" id="gallery" style="padding-bottom: 0;">
+        <div class="container">
+            <div class="gallery-filter reveal">
+                <button class="active" data-filter="all">✨ All</button>
+                <button data-filter="nature">🌿 Nature</button>
+                <button data-filter="art">🎨 Art</button>
+                <button data-filter="cozy">☕ Cozy</button>
+                <button data-filter="adventure">🗺️ Adventure</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="section" style="padding-top: var(--space-md);">
+        <div class="container">
+            <div class="gallery-grid" data-stagger>
+
+                <!-- Item 1 -->
+                <div class="gallery-item reveal" data-category="nature">
+                    <div class="gallery-art">
+                        <span class="art-deco">🌸</span>
+                        <span class="art-deco">🦋</span>
+                        <span class="art-deco">✨</span>
+                        <span class="art-emoji">🌺</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Garden Dreams</h4>
+                        <p>A blooming paradise 🌸</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="gallery-item reveal" data-category="art">
+                    <div class="gallery-art">
+                        <span class="art-deco">🖌️</span>
+                        <span class="art-deco">💫</span>
+                        <span class="art-deco">🎨</span>
+                        <span class="art-emoji">🎭</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Creative Flow</h4>
+                        <p>When inspiration strikes 🎨</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="gallery-item reveal" data-category="cozy">
+                    <div class="gallery-art">
+                        <span class="art-deco">📖</span>
+                        <span class="art-deco">🕯️</span>
+                        <span class="art-deco">💤</span>
+                        <span class="art-emoji">☕</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Cozy Evening</h4>
+                        <p>Books, coffee & chill ☕</p>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="gallery-item reveal" data-category="adventure">
+                    <div class="gallery-art">
+                        <span class="art-deco">⭐</span>
+                        <span class="art-deco">🌙</span>
+                        <span class="art-deco">☁️</span>
+                        <span class="art-emoji">🏕️</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Under the Stars</h4>
+                        <p>Nighttime camping vibes 🏕️</p>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="gallery-item reveal" data-category="nature">
+                    <div class="gallery-art">
+                        <span class="art-deco">🍃</span>
+                        <span class="art-deco">🐝</span>
+                        <span class="art-deco">🌈</span>
+                        <span class="art-emoji">🌿</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Forest Walk</h4>
+                        <p>Peace among the trees 🌿</p>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="gallery-item reveal" data-category="art">
+                    <div class="gallery-art">
+                        <span class="art-deco">🎵</span>
+                        <span class="art-deco">🎶</span>
+                        <span class="art-deco">🎸</span>
+                        <span class="art-emoji">🎧</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Music Session</h4>
+                        <p>Lo-fi beats & vibes 🎵</p>
+                    </div>
+                </div>
+
+                <!-- Item 7 -->
+                <div class="gallery-item reveal" data-category="cozy">
+                    <div class="gallery-art">
+                        <span class="art-deco">🧶</span>
+                        <span class="art-deco">🕯️</span>
+                        <span class="art-deco">🌙</span>
+                        <span class="art-emoji">🧸</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Snuggle Time</h4>
+                        <p>Warm blankets & plushies 🧸</p>
+                    </div>
+                </div>
+
+                <!-- Item 8 -->
+                <div class="gallery-item reveal" data-category="adventure">
+                    <div class="gallery-art">
+                        <span class="art-deco">🚀</span>
+                        <span class="art-deco">⭐</span>
+                        <span class="art-deco">🌍</span>
+                        <span class="art-emoji">🗺️</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>New Horizons</h4>
+                        <p>Exploring new worlds 🗺️</p>
+                    </div>
+                </div>
+
+                <!-- Item 9 -->
+                <div class="gallery-item reveal" data-category="nature">
+                    <div class="gallery-art">
+                        <span class="art-deco">🌷</span>
+                        <span class="art-deco">🐞</span>
+                        <span class="art-deco">☀️</span>
+                        <span class="art-emoji">🌻</span>
+                    </div>
+                    <div class="gallery-overlay">
+                        <h4>Sunflower Field</h4>
+                        <p>Golden hour magic 🌻</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="gallery-cta">
+        <div class="container reveal">
+            <h2>Want to Say Hi? 💌</h2>
+            <p>Reach out through the magical contact portal and let's connect!</p>
+            <a href="contact.html" class="hero-cta">Open Contact Portal <span class="cta-icon">→</span></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">🌸 DreamSpace</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="GitHub">🐙</a>
+                <a href="#" aria-label="Dribbble">🏀</a>
+            </div>
+            <p class="footer-copy">© 2026 DreamSpace. Crafted with 💖 and ✨</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox (no images, using art) -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close">✕</button>
+        <div class="lightbox-content">
+            <img src="" alt="">
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

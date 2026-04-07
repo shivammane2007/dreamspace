@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamSpace – Your Cute Digital Escape ✨</title>
+  <meta name="description" content="Welcome to DreamSpace – a playful, dreamy digital world filled with creativity, cute animations, and interactive experiences.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <style>
+    /* ── Home-specific Styles ── */
+    .hero-floating-emoji {
+      position: absolute;
+      font-size: 2.5rem;
+      animation: float 6s ease-in-out infinite;
+      z-index: 2;
+      opacity: 0.7;
+    }
+    .hero-floating-emoji:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; animation-duration: 7s; }
+    .hero-floating-emoji:nth-child(2) { top: 25%; right: 12%; animation-delay: 1s; animation-duration: 5s; }
+    .hero-floating-emoji:nth-child(3) { bottom: 30%; left: 15%; animation-delay: 2s; animation-duration: 8s; }
+    .hero-floating-emoji:nth-child(4) { top: 60%; right: 8%; animation-delay: 0.5s; animation-duration: 6s; }
+    .hero-floating-emoji:nth-child(5) { bottom: 15%; right: 25%; animation-delay: 1.5s; animation-duration: 7s; }
+    .hero-floating-emoji:nth-child(6) { top: 10%; left: 40%; animation-delay: 3s; animation-duration: 9s; }
+    .hero-floating-emoji:nth-child(7) { bottom: 20%; left: 35%; animation-delay: 2.5s; animation-duration: 6s; }
+
+    .wave-text span {
+      display: inline-block;
+      animation: wave 1.5s ease-in-out infinite;
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .explore-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: var(--space-lg);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.4s var(--ease-out-back), box-shadow 0.4s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .explore-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      transition: height 0.3s;
+    }
+
+    .explore-card:nth-child(1)::after { background: var(--grad-peach-pink); }
+    .explore-card:nth-child(2)::after { background: var(--grad-mint-teal); }
+    .explore-card:nth-child(3)::after { background: var(--grad-coral-orange); }
+
+    .explore-card:hover {
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .explore-card:hover::after {
+      height: 6px;
+    }
+
+    .explore-card .card-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-sm);
+      display: block;
+      animation: wiggle 3s ease-in-out infinite;
+    }
+
+    .explore-card h3 {
+      margin-bottom: 0.5rem;
+    }
+
+    .explore-card p {
+      font-size: 0.95rem;
+      opacity: 0.7;
+      margin: 0 auto;
+    }
+
+    .features-section {
+      background: var(--cream);
+    }
+
+    .feature-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .feature-row:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .feature-visual {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      min-height: 250px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-text {
+      flex: 1;
+    }
+
+    .feature-text h3 {
+      margin-bottom: var(--space-sm);
+      font-size: 1.6rem;
+    }
+
+    .feature-text p {
+      opacity: 0.8;
+      margin-bottom: var(--space-md);
+    }
+
+    .feature-tag {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-right: 0.5rem;
+    }
+
+    .tag-peach { background: var(--peach); }
+    .tag-mint { background: var(--mint); }
+    .tag-coral { background: var(--coral); color: var(--white); }
+    .tag-green { background: var(--pastel-green); }
+
+    .cta-section {
+      text-align: center;
+      padding: var(--space-2xl) var(--space-lg);
+      background: var(--grad-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section h2 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .cta-section p {
+      margin: 0 auto var(--space-lg);
+      opacity: 0.8;
+      max-width: 50ch;
+    }
+
+    @media (max-width: 768px) {
+      .explore-grid {
+        grid-template-columns: 1fr;
+      }
+      .feature-row,
+      .feature-row:nth-child(even) {
+        flex-direction: column;
+      }
+      .feature-visual {
+        font-size: 5rem;
+        min-height: 180px;
+      }
+      .hero-floating-emoji {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-icon">🌙</div>
+    <div class="preloader-text">Entering DreamSpace...</div>
+    <div class="preloader-dots">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- Page Transition -->
+  <div class="page-transition"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">🌸</span> DreamSpace
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html">🏠 Home</a>
+    <a href="about.html">✨ About</a>
+    <a href="projects.html">🎨 Projects</a>
+    <a href="skills.html">⚡ Skills</a>
+    <a href="gallery.html">📸 Gallery</a>
+    <a href="contact.html">💌 Contact</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="floating-elements"></div>
+
+    <!-- Floating Emojis -->
+    <span class="hero-floating-emoji">☁️</span>
+    <span class="hero-floating-emoji">⭐</span>
+    <span class="hero-floating-emoji">🌿</span>
+    <span class="hero-floating-emoji">🦋</span>
+    <span class="hero-floating-emoji">🌸</span>
+    <span class="hero-floating-emoji">✨</span>
+    <span class="hero-floating-emoji">🍃</span>
+
+    <!-- Decorative Clouds -->
+    <div class="deco-cloud" style="top: 10%; left: 5%; opacity: 0.4; animation-delay: 0s;"></div>
+    <div class="deco-cloud" style="top: 60%; right: 8%; opacity: 0.3; animation-delay: 3s; transform: scale(0.7);"></div>
+    <div class="deco-cloud" style="bottom: 15%; left: 20%; opacity: 0.25; animation-delay: 5s; transform: scale(0.5);"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">🌙 Welcome, Dreamer!</div>
+      <h1>
+        <span class="wave-text">
+          <span>W</span><span>e</span><span>l</span><span>c</span><span>o</span><span>m</span><span>e</span><span>&nbsp;</span>
+          <span>t</span><span>o</span><span>&nbsp;</span>
+        </span>
+        <span class="highlight">DreamSpace</span> ✨
+      </h1>
+      <p class="hero-subtitle">
+        A cute, playful digital escape where creativity comes alive. Explore dreamy animations, interact with magical cards, and discover your creative universe.
+      </p>
+      <a href="about.html" class="hero-cta">
+        Explore the Dream <span class="cta-icon">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Explore Section -->
+  <section class="section" id="explore-section">
+    <div class="floating-elements"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-emoji">🗺️</span>
+        <h2>Explore the Dream</h2>
+        <p>Dive into different corners of DreamSpace — each one has something special waiting for you!</p>
+      </div>
+
+      <div class="explore-grid" data-stagger>
+        <div class="explore-card reveal">
+          <span class="card-icon">🎨</span>
+          <h3>Creative Projects</h3>
+          <p>Discover handcrafted creations, each with its own story and soul.</p>
+        </div>
+        <div class="explore-card reveal">
+          <span class="card-icon">⚡</span>
+          <h3>Super Powers</h3>
+          <p>Check out the abilities and skills I've unlocked on my journey.</p>
+        </div>
+        <div class="explore-card reveal">
+          <span class="card-icon">📸</span>
+          <h3>Dreamy Moments</h3>
+          <p>A gallery of beautiful moments captured along the way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="section features-section" id="features-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-emoji">🪄</span>
+        <h2>What Makes DreamSpace Special</h2>
+        <p>Every detail is crafted with love and a sprinkle of magic ✨</p>
+      </div>
+
+      <div class="feature-row reveal-left">
+        <div class="feature-visual animate-float">🎪</div>
+        <div class="feature-text">
+          <h3>Interactive Flip Cards</h3>
+          <p>Hover over any card to flip it and reveal hidden details, actions, and surprises on the other side. It's like opening a little present!</p>
+          <span class="feature-tag tag-peach">Interactive</span>
+          <span class="feature-tag tag-mint">Hover Magic</span>
+        </div>
+      </div>
+
+      <div class="feature-row reveal-right">
+        <div class="feature-visual animate-float-slow">🌈</div>
+        <div class="feature-text">
+          <h3>Dreamy Animations</h3>
+          <p>Floating clouds, bouncing elements, parallax scrolling — every pixel dances to create an enchanting experience.</p>
+          <span class="feature-tag tag-coral">Animated</span>
+          <span class="feature-tag tag-green">Playful</span>
+        </div>
+      </div>
+
+      <div class="feature-row reveal-left">
+        <div class="feature-visual animate-pulse">🎮</div>
+        <div class="feature-text">
+          <h3>Game-Style Skills</h3>
+          <p>Skills aren't boring here — they're displayed as power levels with XP bars, star ratings, and animated progress indicators.</p>
+          <span class="feature-tag tag-mint">Gamified</span>
+          <span class="feature-tag tag-peach">Fun</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="section" id="stats-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-emoji">🎯</span>
+        <h2>DreamSpace in Numbers</h2>
+      </div>
+
+      <div class="stats-grid reveal">
+        <div class="stat-card hover-bounce">
+          <span class="stat-icon">🎨</span>
+          <span class="stat-number" data-count="12" data-suffix="+">0</span>
+          <span class="stat-label">Projects Created</span>
+        </div>
+        <div class="stat-card hover-bounce">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-number" data-count="15" data-suffix="">0</span>
+          <span class="stat-label">Skills Unlocked</span>
+        </div>
+        <div class="stat-card hover-bounce">
+          <span class="stat-icon">📸</span>
+          <span class="stat-number" data-count="50" data-suffix="+">0</span>
+          <span class="stat-label">Moments Captured</span>
+        </div>
+        <div class="stat-card hover-bounce">
+          <span class="stat-icon">☕</span>
+          <span class="stat-number" data-count="999" data-suffix="">0</span>
+          <span class="stat-label">Cups of Coffee</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="floating-elements"></div>
+    <div class="container reveal">
+      <h2>Ready to Explore? ✨</h2>
+      <p>Start your journey through DreamSpace and discover all the hidden wonders waiting for you.</p>
+      <a href="projects.html" class="hero-cta">
+        See My Creations <span class="cta-icon">🎨</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="floating-elements"></div>
+    <div class="footer-content">
+      <div class="footer-logo">🌸 DreamSpace</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="skills.html">Skills</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="social-links">
+        <a href="#" aria-label="Twitter">🐦</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="GitHub">🐙</a>
+        <a href="#" aria-label="Dribbble">🏀</a>
+      </div>
+      <p class="footer-copy">© 2026 DreamSpace. Crafted with 💖 and ✨</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

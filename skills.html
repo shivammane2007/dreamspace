@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills & Powers – DreamSpace ✨</title>
+    <meta name="description"
+        content="Discover the skills and superpowers unlocked in DreamSpace — displayed as game-style power levels!">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <style>
+        .skills-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: var(--grad-hero);
+            position: relative;
+            overflow: hidden;
+            padding: calc(var(--space-2xl) + 60px) var(--space-lg) var(--space-xl);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .skill-flip-card .flip-card-front {
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .skill-flip-card .flip-card-front .skill-emoji {
+            font-size: 3rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .skill-flip-card .flip-card-front .skill-level {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.3rem 1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .level-master {
+            background: var(--coral);
+            color: var(--white);
+        }
+
+        .level-advanced {
+            background: var(--soft-orange);
+            color: var(--white);
+        }
+
+        .level-intermediate {
+            background: var(--mint);
+            color: var(--darker-text);
+        }
+
+        .level-beginner {
+            background: var(--peach);
+            color: var(--darker-text);
+        }
+
+        .skill-flip-card:nth-child(1) .flip-card-back {
+            background: var(--grad-coral-orange);
+        }
+
+        .skill-flip-card:nth-child(2) .flip-card-back {
+            background: var(--grad-mint-teal);
+        }
+
+        .skill-flip-card:nth-child(3) .flip-card-back {
+            background: var(--grad-peach-pink);
+        }
+
+        .skill-flip-card:nth-child(4) .flip-card-back {
+            background: var(--grad-green-mint);
+        }
+
+        .skill-flip-card:nth-child(5) .flip-card-back {
+            background: var(--grad-cream-peach);
+        }
+
+        .skill-flip-card:nth-child(6) .flip-card-back {
+            background: var(--grad-coral-orange);
+        }
+
+        .skill-flip-card:nth-child(7) .flip-card-back {
+            background: var(--grad-mint-teal);
+        }
+
+        .skill-flip-card:nth-child(8) .flip-card-back {
+            background: var(--grad-peach-pink);
+        }
+
+        .skill-flip-card:nth-child(9) .flip-card-back {
+            background: var(--grad-green-mint);
+        }
+
+        .skill-flip-card .flip-card-back {
+            gap: 0.8rem;
+        }
+
+        .skill-flip-card .flip-card-back h3 {
+            font-size: 1.3rem;
+        }
+
+        .skill-flip-card .flip-card-back p {
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        .skill-flip-card .flip-card-back .skill-bar-container {
+            width: 85%;
+        }
+
+        .skill-flip-card .flip-card-back .skill-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .skill-flip-card .flip-card-back .skill-bar-fill {
+            background: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Additional Skills Bars Section */
+        .skills-bars-section {
+            background: var(--cream);
+        }
+
+        .skills-bars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .skill-bar-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-fast);
+        }
+
+        .skill-bar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .skill-bar-card h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .skill-bar-card h4 span {
+            font-size: 1.3rem;
+        }
+
+        .bar-peach .skill-bar-fill {
+            background: var(--grad-peach-pink);
+        }
+
+        .bar-mint .skill-bar-fill {
+            background: var(--grad-mint-teal);
+        }
+
+        .bar-coral .skill-bar-fill {
+            background: var(--grad-coral-orange);
+        }
+
+        .bar-green .skill-bar-fill {
+            background: var(--grad-green-mint);
+        }
+
+        .skills-cta {
+            text-align: center;
+            padding: var(--space-2xl) var(--space-lg);
+            background: var(--grad-hero);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skills-cta h2 {
+            margin-bottom: var(--space-sm);
+        }
+
+        .skills-cta p {
+            margin: 0 auto var(--space-lg);
+            max-width: 45ch;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 1024px) {
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .skills-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .skills-bars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-icon">⚡</div>
+        <div class="preloader-text">Powering Up...</div>
+        <div class="preloader-dots">
+            <span></span><span></span><span></span><span></span>
+        </div>
+    </div>
+
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <div class="page-transition"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="nav-logo"><span class="logo-icon">🌸</span> DreamSpace</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="skills.html" class="active">Skills</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu">
+        <a href="index.html">🏠 Home</a>
+        <a href="about.html">✨ About</a>
+        <a href="projects.html">🎨 Projects</a>
+        <a href="skills.html">⚡ Skills</a>
+        <a href="gallery.html">📸 Gallery</a>
+        <a href="contact.html">💌 Contact</a>
+    </div>
+
+    <!-- Skills Hero -->
+    <section class="skills-hero">
+        <div class="floating-elements"></div>
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Power Levels</div>
+            <h1>Skills & <span class="highlight">Powers</span></h1>
+            <p class="hero-subtitle">Every skill is a superpower — hover to reveal the details and see how strong each
+                one has grown!</p>
+        </div>
+    </section>
+
+    <!-- XP Bar -->
+    <section class="section" style="padding-bottom: 0;">
+        <div class="container">
+            <div class="xp-bar-wrapper reveal">
+                <h4>🎮 Overall XP Level</h4>
+                <div class="xp-bar-outer">
+                    <div class="xp-bar-inner" data-width="78"></div>
+                </div>
+                <p class="xp-label">Level 78 / 100 — Almost Legendary! ⭐</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Grid -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-emoji">🃏</span>
+                <h2>Skill Cards</h2>
+                <p>Flip each card to see the skill details and power level!</p>
+            </div>
+
+            <div class="skills-grid" data-stagger>
+
+                <!-- Skill 1 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">⚛️</span>
+                            <h3>React</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                            </div>
+                            <span class="skill-level level-master">🔥 Master</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>React ⚛️</h3>
+                            <p>Building beautiful, component-driven UIs with hooks, context, and custom animations. My
+                                go-to framework for web apps!</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="95"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 2 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">🎨</span>
+                            <h3>CSS & Animation</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                            </div>
+                            <span class="skill-level level-master">🔥 Master</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>CSS & Animation 🎨</h3>
+                            <p>Crafting pixel-perfect layouts with flexbox, grid, and buttery smooth CSS animations &
+                                transitions.</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="92"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 3 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">🟨</span>
+                            <h3>JavaScript</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star empty">⭐</span>
+                            </div>
+                            <span class="skill-level level-advanced">⚡ Advanced</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>JavaScript 🟨</h3>
+                            <p>DOM wizardry, async/await mastery, and a love for clean, functional code. ES6+
+                                enthusiast!</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="88"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 4 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">🐍</span>
+                            <h3>Python</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star empty">⭐</span>
+                            </div>
+                            <span class="skill-level level-advanced">⚡ Advanced</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Python 🐍</h3>
+                            <p>Automating everything, building APIs, and creating fun scripts. Python is my best friend
+                                for backend work.</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="82"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 5 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">🎭</span>
+                            <h3>UI/UX Design</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star empty">⭐</span>
+                            </div>
+                            <span class="skill-level level-advanced">⚡ Advanced</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>UI/UX Design 🎭</h3>
+                            <p>Designing interfaces that feel delightful. Figma, prototyping, and lots of attention to
+                                micro-interactions.</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 6 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">🗄️</span>
+                            <h3>Node.js</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star empty">⭐</span>
+                                <span class="star empty">⭐</span>
+                            </div>
+                            <span class="skill-level level-intermediate">🌿 Intermediate</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Node.js 🗄️</h3>
+                            <p>Building REST APIs, working with Express, and handling server-side logic. Growing
+                                stronger every day!</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="70"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 7 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">🐙</span>
+                            <h3>Git & GitHub</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star empty">⭐</span>
+                            </div>
+                            <span class="skill-level level-advanced">⚡ Advanced</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Git & GitHub 🐙</h3>
+                            <p>Version control ninja — branching, merging, pull requests, and collaborative workflows
+                                with ease.</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="85"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 8 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">📱</span>
+                            <h3>Responsive Design</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                            </div>
+                            <span class="skill-level level-master">🔥 Master</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Responsive Design 📱</h3>
+                            <p>Pixel-perfect on every device. Mobile-first thinking with fluid layouts and adaptive
+                                components.</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="93"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Skill 9 -->
+                <div class="flip-card skill-flip-card reveal">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="skill-emoji">☁️</span>
+                            <h3>Cloud & Deploy</h3>
+                            <div class="skill-stars">
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star filled">⭐</span>
+                                <span class="star empty">⭐</span>
+                                <span class="star empty">⭐</span>
+                            </div>
+                            <span class="skill-level level-intermediate">🌿 Intermediate</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Cloud & Deploy ☁️</h3>
+                            <p>Deploying with Vercel, Netlify, and AWS basics. Getting better at DevOps workflows!</p>
+                            <div class="skill-bar-container">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="65"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Bars Section -->
+    <section class="section skills-bars-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-emoji">📊</span>
+                <h2>Power Bars</h2>
+                <p>A different view of my abilities — watch them fill up!</p>
+            </div>
+
+            <div class="skills-bars-grid">
+                <div class="skill-bar-card reveal">
+                    <h4><span>🎨</span> Frontend Development</h4>
+                    <div class="skill-bar-container bar-coral">
+                        <div class="skill-bar-label"><span>HTML / CSS / JS</span><span>95%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="95"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-card reveal">
+                    <h4><span>⚛️</span> React Ecosystem</h4>
+                    <div class="skill-bar-container bar-mint">
+                        <div class="skill-bar-label"><span>React / Redux / Next.js</span><span>90%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="90"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-card reveal">
+                    <h4><span>🗄️</span> Backend</h4>
+                    <div class="skill-bar-container bar-peach">
+                        <div class="skill-bar-label"><span>Node.js / Express / MongoDB</span><span>72%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="72"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-card reveal">
+                    <h4><span>🎭</span> Design Tools</h4>
+                    <div class="skill-bar-container bar-green">
+                        <div class="skill-bar-label"><span>Figma / Adobe XD / Canva</span><span>85%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="85"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-card reveal">
+                    <h4><span>🐍</span> Python & Automation</h4>
+                    <div class="skill-bar-container bar-coral">
+                        <div class="skill-bar-label"><span>Python / Flask / Scripts</span><span>80%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="80"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-bar-card reveal">
+                    <h4><span>☁️</span> DevOps & Cloud</h4>
+                    <div class="skill-bar-container bar-mint">
+                        <div class="skill-bar-label"><span>Git / Docker / AWS</span><span>65%</span></div>
+                        <div class="skill-bar">
+                            <div class="skill-bar-fill" data-width="65"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="skills-cta">
+        <div class="floating-elements"></div>
+        <div class="container reveal">
+            <h2>See Beautiful Moments 📸</h2>
+            <p>Explore the gallery of dreamy captures and creative snapshots.</p>
+            <a href="gallery.html" class="hero-cta">Open Gallery <span class="cta-icon">→</span></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">🌸 DreamSpace</div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="projects.html">Projects</a>
+                <a href="skills.html">Skills</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="GitHub">🐙</a>
+                <a href="#" aria-label="Dribbble">🏀</a>
+            </div>
+            <p class="footer-copy">© 2026 DreamSpace. Crafted with 💖 and ✨</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
