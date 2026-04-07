@@ -104,17 +104,30 @@
         .gallery-art::before {
             content: '';
             position: absolute;
-            width: 80%;
-            height: 80%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            height: 85%;
+            aspect-ratio: 1 / 1;
+            width: auto;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.25);
+            filter: blur(25px);
             animation: pulse 4s ease-in-out infinite;
         }
 
         /* Masonry-like Grid */
         .gallery-grid {
+            display: grid; /* Ensure grid is active */
             grid-template-columns: repeat(3, 1fr);
             grid-auto-rows: 280px;
+            gap: var(--space-lg);
+            grid-auto-flow: dense; /* Fills holes automatically */
+        }
+
+        .gallery-item {
+            aspect-ratio: auto; /* Reset global aspect-ratio to allow spans to work correctly */
+            height: 100%; /* Ensure content fills the grid cell height */
         }
 
         .gallery-item:nth-child(1) {
